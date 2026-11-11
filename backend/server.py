@@ -8,7 +8,10 @@ from flask import Flask, request, jsonify, session
 from flask_cors import CORS
 from werkzeug.security import generate_password_hash, check_password_hash
 
-from db import get_connection
+try:
+    from .db import get_connection
+except ImportError:
+    from db import get_connection
 
 
 app = Flask(__name__)
