@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Player Profile | Esports</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background: #101322;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .profile-container {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        .profile-card {
+            background: #1c2238;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 18px;
+            box-sizing: border-box;
+            border-radius: 6px;
+            border: 1px solid #555;
+            background: #101322;
+            color: white;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #6658e8;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5143c9;
+        }
+
+        a {
+            color: #a99fff;
+            text-decoration: none;
+        }
+
+        .message {
+            margin-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="profile-container">
+
+        <h1>Player Profile</h1>
+        <p><a href="dashboard.html">← Back to Dashboard</a></p>
+
+        <div class="profile-card">
+            <h2>Profile Information</h2>
+
+            <p>Player ID: <span id="viewPlayerId">Loading...</span></p>
+            <p>Name: <span id="viewPlayerName">Loading...</span></p>
+            <p>Email: <span id="viewEmail">Loading...</span></p>
+
+            <p id="profileLoadMessage" class="message"></p>
+        </div>
+
+        <div class="profile-card">
+            <h2>Update Profile</h2>
+
+            <form id="profileForm">
+
+                <label for="playerName">Player Name</label>
+                <input type="text" id="playerName" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" required>
+
+                <button type="submit">Update Profile</button>
+
+            </form>
+
+            <p id="profileMessage" class="message"></p>
+        </div>
+
+        <div class="profile-card">
+            <h2>Change Password</h2>
+
+            <form id="passwordForm">
+
+                <label for="currentPassword">Current Password</label>
+                <input type="password" id="currentPassword" required>
+
+                <label for="newPassword">New Password</label>
+                <input type="password" id="newPassword" minlength="8" required>
+
+                <label for="confirmPassword">Confirm New Password</label>
+                <input type="password" id="confirmPassword" minlength="8" required>
+
+                <button type="submit">Change Password</button>
+
+            </form>
+
+            <p id="passwordMessage" class="message"></p>
+        </div>
+
+    </div>
+
+    <script src="profile.js"></script>
+    <script src="auth.js"></script>
+
+</body>
+</html>

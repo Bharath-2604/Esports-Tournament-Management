@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration | Esports Arena</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-wrapper">
+
+        <div class="auth-card">
+
+            <a href="index.html" class="auth-brand">
+                🎮 ESPORTS <span>ARENA</span>
+            </a>
+
+            <div class="auth-icon">🏆</div>
+
+            <p class="auth-eyebrow">JOIN THE COMPETITION</p>
+
+            <h1>Create Account</h1>
+
+            <p class="auth-description">
+                Join Esports Arena and be part of the competition.
+            </p>
+
+            <form id="registerForm" class="auth-form">
+
+                <!-- ACCOUNT TYPE -->
+                <div class="form-group">
+                    <label for="account_type">
+                        What would you like to do?
+                    </label>
+
+                    <select id="account_type" required>
+                        <option value="">Choose your account type</option>
+                        <option value="ORGANIZER">
+                            🏆 Organize a Tournament
+                        </option>
+                        <option value="PARTICIPANT">
+                            🎮 Participate in Tournaments
+                        </option>
+                    </select>
+                </div>
+
+                <!-- PLAYER NAME -->
+                <div class="form-group">
+                    <label for="player_name">Name</label>
+                    <input
+                        type="text"
+                        id="player_name"
+                        placeholder="Enter your name"
+                        required
+                    >
+                </div>
+
+                <!-- EMAIL -->
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="form-group">
+                    <label for="password">Create Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Create a password"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <!-- PARTICIPANT ROLE -->
+                <div class="form-group" id="playerRoleGroup" hidden>
+
+                    <label for="player_role">
+                        Select Your Player Role
+                    </label>
+
+                    <select id="player_role">
+                        <option value="">Choose your player role</option>
+                        <option value="CAPTAIN">Team Captain</option>
+                        <option value="MEMBER">Team Member</option>
+                    </select>
+
+                    <small>
+                        Captains can create and manage teams.
+                        Members can join existing teams.
+                    </small>
+
+                </div>
+
+                <button type="submit" class="auth-button">
+                    CREATE ACCOUNT →
+                </button>
+
+                <p id="message" class="auth-message"></p>
+
+            </form>
+
+            <div class="auth-divider"></div>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="login.html">Login Here</a>
+            </p>
+
+            <a href="index.html" class="back-home">
+                ← Back to Home
+            </a>
+
+        </div>
+
+        <p class="auth-footer">
+            ESPORTS ARENA | YOUR GAME, YOUR GLORY
+        </p>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

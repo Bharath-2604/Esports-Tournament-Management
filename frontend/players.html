@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Players | Esports Arena</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="players-page">
+
+    <header class="players-header">
+        <a href="index.html" class="players-logo">
+            ESPORTS<span> ARENA</span>
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="teams.html">Teams</a>
+            <a href="tournaments.html">Tournaments</a>
+            <a href="matches.html">Matches</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="dashboard.html" class="players-dashboard-link">
+                Dashboard
+            </a>
+        </nav>
+    </header>
+
+
+    <main class="players-main">
+
+        <section class="players-hero">
+            <span class="players-label">ESPORTS COMMUNITY</span>
+
+            <h1>REGISTERED <span>PLAYERS</span></h1>
+
+            <p>
+                Meet the players who are part of the Esports Arena.
+                Explore our growing competitive gaming community.
+            </p>
+        </section>
+
+
+        <section class="players-directory">
+
+            <div class="players-section-heading">
+                <div>
+                    <span class="players-label">PLAYER DATABASE</span>
+                    <h2>Player Directory</h2>
+                </div>
+
+                <a href="register.html" class="players-add-btn">
+                    + Register Player
+                </a>
+            </div>
+
+
+            <div class="players-table-card">
+
+                <div class="players-table-top">
+                    <h3>All Registered Players</h3>
+                    <span class="players-table-status">
+                        <span></span> Database Records
+                    </span>
+                </div>
+
+                <div class="players-table-scroll">
+
+                    <table id="playersTable">
+                        <thead>
+                            <tr>
+                                <th>PLAYER ID</th>
+                                <th>PLAYER NAME</th>
+                                <th>EMAIL ADDRESS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td colspan="3" class="players-loading">
+                                    Loading registered players...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <p id="playersMessage" class="players-message"></p>
+
+            </div>
+
+            <a href="index.html" class="players-back-link">
+                ← Back to Home
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <footer class="players-footer">
+        <div class="footer-logo">
+            ESPORTS<span> ARENA</span>
+        </div>
+
+        <p>
+            © 2026 Esports Arena | Esports Tournament Management System
+        </p>
+    </footer>
+
+
+    <script src="players.js"></script>
+    <script src="auth.js"></script>
+
+</body>
+</html>

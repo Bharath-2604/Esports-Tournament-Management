@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Player Dashboard | Esports Arena</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard-container">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="eyebrow">ESPORTS TOURNAMENT MANAGEMENT</p>
+                <h1>PLAYER <span>DASHBOARD</span></h1>
+                <p class="header-subtitle">Your gaming journey starts here.</p>
+            </div>
+
+            <button id="logoutBtn" class="logout-button">Logout ↗</button>
+        </header>
+
+        <nav class="dashboard-nav">
+            <a href="index.html">Home</a>
+            <a href="players.html">Players</a>
+            <a href="teams.html">Teams</a>
+            <a href="tournaments.html">Tournaments</a>
+            <a href="matches.html">Matches</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="profile.html">My Profile</a>
+        </nav>
+
+        <p id="dashboardMessage" class="dashboard-message">
+            Loading your dashboard...
+        </p>
+
+        <!-- PLAYER PROFILE -->
+        <section class="profile-card">
+            <div class="profile-icon">🎮</div>
+
+            <div class="profile-details">
+                <p class="card-label">PLAYER ACCOUNT</p>
+                <h2 id="playerName">Loading Player...</h2>
+                <p>Player ID: <span id="playerId">--</span></p>
+                <p>Email: <span id="playerEmail">--</span></p>
+                <p id="welcomeUser" class="welcome-text"></p>
+            </div>
+
+            <a href="profile.html" class="profile-button">
+                Manage Profile →
+            </a>
+        </section>
+
+        <!-- STATISTICS -->
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">YOUR PERFORMANCE</p>
+                <h2>Gaming Statistics</h2>
+            </div>
+        </div>
+
+        <section class="stats-grid">
+
+            <div class="stat-card purple">
+                <div class="stat-icon">⚔️</div>
+                <h3>Matches Played</h3>
+                <p id="matchesPlayed">0</p>
+                <span>Total matches</span>
+            </div>
+
+            <div class="stat-card blue">
+                <div class="stat-icon">🏆</div>
+                <h3>Total Points</h3>
+                <p id="totalPoints">0</p>
+                <span>Your performance</span>
+            </div>
+
+            <div class="stat-card pink">
+                <div class="stat-icon">👥</div>
+                <h3>Teams Joined</h3>
+                <p id="teamsCount">0</p>
+                <span>Your teams</span>
+            </div>
+
+            <div class="stat-card orange">
+                <div class="stat-icon">⭐</div>
+                <h3>Leaderboard Rank</h3>
+                <p id="leaderboardRank">--</p>
+                <span>Your current ranking</span>
+            </div>
+
+        </section>
+
+        <!-- TEAMS -->
+        <section class="section-card">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">TEAM MANAGEMENT</p>
+                    <h2>My Teams</h2>
+                </div>
+                <a href="teams.html" class="section-link">Explore Teams →</a>
+            </div>
+
+            <div id="teamsContainer">
+                <p class="empty-message">Loading teams...</p>
+            </div>
+        </section>
+
+        <!-- TOURNAMENTS -->
+        <section class="section-card">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">COMPETITIONS</p>
+                    <h2>My Registered Tournaments</h2>
+                </div>
+                <a href="tournaments.html" class="section-link">
+                    Explore Tournaments →
+                </a>
+            </div>
+
+            <div class="registered-count">
+                Total Registered:
+                <strong id="tournamentsCount">0</strong>
+            </div>
+
+            <div id="tournamentsContainer">
+                <p class="empty-message">Loading tournaments...</p>
+            </div>
+        </section>
+
+        <!-- RECENT MATCHES -->
+        <section class="section-card">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">MATCH HISTORY</p>
+                    <h2>Recent Match Results</h2>
+                </div>
+                <a href="matches.html" class="section-link">View Matches →</a>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Match ID</th>
+                            <th>Tournament</th>
+                            <th>Date</th>
+                            <th>Points</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentMatchesBody">
+                        <tr>
+                            <td colspan="4">Loading match results...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="dashboard-footer">
+        <p>ESPORTS ARENA</p>
+        <span>Esports Tournament Management System | Player Dashboard</span>
+    </footer>
+
+    <script src="dashboard.js"></script>
+    <script src="auth.js"></script>
+
+</body>
+</html>

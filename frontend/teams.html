@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teams | Esports Arena</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="teams-page">
+
+    <header class="teams-header">
+        <a href="index.html" class="teams-logo">
+            ESPORTS<span> ARENA</span>
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="players.html">Players</a>
+            <a href="tournaments.html">Tournaments</a>
+            <a href="matches.html">Matches</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="dashboard.html" class="teams-dashboard-link">Dashboard</a>
+        </nav>
+    </header>
+
+    <main class="teams-main">
+
+        <section class="teams-hero">
+            <span class="teams-label">BUILD YOUR SQUAD</span>
+            <h1>TEAM <span>MANAGEMENT</span></h1>
+            <p>
+                Bring players together, build your squad and compete
+                in the Esports Arena.
+            </p>
+
+            <p id="roleMessage" class="team-message">
+                Checking your account...
+            </p>
+        </section>
+
+        <!-- CAPTAIN ONLY: CREATE TEAM -->
+        <section class="team-create-section" id="createTeamSection" hidden>
+
+            <div class="teams-section-heading">
+                <div>
+                    <span class="teams-label">CAPTAIN ACCESS</span>
+                    <h2>Create a New Team</h2>
+                    <p>Build your squad by selecting registered members.</p>
+                </div>
+
+                <div class="team-create-icon">🛡️</div>
+            </div>
+
+            <div class="team-form-card">
+                <form id="teamForm">
+
+                    <div class="team-form-grid">
+
+                        <div class="team-input-group">
+                            <label for="team_name">Team Name</label>
+                            <input
+                                type="text"
+                                id="team_name"
+                                placeholder="Enter your team name"
+                                required
+                            >
+                        </div>
+
+                        <div class="team-input-group">
+                            <label for="game_name">Game Name</label>
+                            <input
+                                type="text"
+                                id="game_name"
+                                placeholder="Example: BGMI, Valorant"
+                                required
+                            >
+                        </div>
+
+                        <div class="team-input-group team-full-width">
+                            <label>Select Team Members</label>
+                            <p class="team-input-hint">
+                                Your captain account will automatically become
+                                the team captain. Select the members below.
+                            </p>
+
+                            <div id="memberList" class="team-member-list">
+                                Loading members...
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="team-form-bottom">
+                        <p id="teamMessage" class="team-message"></p>
+
+                        <button type="submit" class="team-submit-btn">
+                            Create Team <span>→</span>
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </section>
+
+        <!-- REGISTERED TEAMS -->
+        <section class="registered-teams-section">
+
+            <div class="teams-section-heading">
+                <div>
+                    <span class="teams-label">ESPORTS COMMUNITY</span>
+                    <h2>Registered Teams</h2>
+                    <p>Explore teams and manage your squad.</p>
+                </div>
+
+                <div class="registered-team-icon">🏆</div>
+            </div>
+
+            <div id="teamsContainer" class="teams-container">
+                <div class="teams-empty">Loading registered teams...</div>
+            </div>
+
+        </section>
+
+        <a href="index.html" class="teams-back-link">← Back to Home</a>
+
+    </main>
+
+    <footer class="teams-footer">
+        <div class="footer-logo">
+            ESPORTS<span> ARENA</span>
+        </div>
+
+        <p>
+            © 2026 Esports Arena |
+            Esports Tournament Management System
+        </p>
+    </footer>
+
+    <script src="teams.js"></script>
+    <script src="auth.js"></script>
+
+</body>
+</html>

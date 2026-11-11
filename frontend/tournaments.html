@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tournaments | Esports Arena</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="tournaments-page">
+
+    <!-- HEADER -->
+    <header class="tournaments-header">
+
+        <a href="index.html" class="tournaments-logo">
+            ESPORTS<span> ARENA</span>
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="players.html">Players</a>
+            <a href="teams.html">Teams</a>
+            <a href="tournaments.html" class="active">Tournaments</a>
+            <a href="matches.html">Matches</a>
+            <a href="leaderboard.html">Leaderboard</a>
+
+            <span id="welcomeUser">Welcome!</span>
+
+            <a href="login.html" id="loginLink">Login</a>
+            <a href="register.html" id="registerLink">Register</a>
+
+            <button id="logoutBtn" style="display: none;">
+                Logout
+            </button>
+        </nav>
+
+    </header>
+
+
+    <main class="tournaments-main">
+
+        <!-- HERO -->
+        <section class="tournaments-hero">
+
+            <span class="tournaments-label">
+                COMPETE FOR GLORY
+            </span>
+
+            <h1>
+                TOURNAMENT <span>ARENA</span>
+            </h1>
+
+            <p>
+                Organize competitions, schedule tournaments
+                and bring the esports community together.
+                Every champion starts with a competition.
+            </p>
+
+            <a href="#createTournament" class="tournament-hero-btn">
+                Schedule a Tournament <span>→</span>
+            </a>
+
+        </section>
+
+
+        <!-- CREATE TOURNAMENT -->
+        <section class="tournament-create-section"
+                 id="createTournament">
+
+            <div class="tournament-section-heading">
+
+                <div>
+                    <span class="tournaments-label">ORGANIZER PANEL</span>
+                    <h2>Create a Tournament</h2>
+                    <p>
+                        Enter the tournament details to schedule
+                        a new competition.
+                    </p>
+                </div>
+
+                <div class="tournament-heading-icon">🏆</div>
+
+            </div>
+
+
+            <div class="tournament-form-card">
+
+                <form id="tournamentForm">
+
+                    <div class="tournament-form-grid">
+
+                        <div class="tournament-input-group">
+                            <label for="tournament_name">
+                                Tournament Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="tournament_name"
+                                placeholder="Enter tournament name"
+                                maxlength="100"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="tournament-input-group">
+                            <label for="game_name">
+                                Select Game
+                            </label>
+
+                            <select id="game_name" required>
+
+                                <option value="">Choose a game</option>
+
+                                <option value="BGMI">BGMI</option>
+
+                                <option value="Valorant">Valorant</option>
+
+                                <option value="Free Fire">Free Fire</option>
+
+                                <option value="CS2">CS2</option>
+
+                                <option value="FIFA">FIFA</option>
+
+                            </select>
+                        </div>
+
+
+                        <div class="tournament-input-group tournament-full-width">
+
+                            <label for="tournament_date">
+                                Tournament Date
+                            </label>
+
+                            <input
+                                type="date"
+                                id="tournament_date"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="tournament-form-bottom">
+
+                        <p id="tournamentMessage"></p>
+
+                        <button
+                            type="submit"
+                            id="tournamentSubmitBtn"
+                            class="tournament-submit-btn"
+                        >
+                            Schedule Tournament <span>→</span>
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCHEDULED TOURNAMENTS -->
+        <section class="scheduled-tournaments-section">
+
+            <div class="tournament-section-heading">
+
+                <div>
+                    <span class="tournaments-label">
+                        COMPETITION DIRECTORY
+                    </span>
+
+                    <h2>Scheduled Tournaments</h2>
+
+                    <p>
+                        Explore all tournaments available in
+                        the Esports Arena.
+                    </p>
+                </div>
+
+                <div class="tournament-heading-icon">🎮</div>
+
+            </div>
+
+
+            <div id="tournamentsContainer"
+                 class="tournaments-grid">
+
+                <div class="tournaments-empty">
+                    Loading tournaments...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <a href="index.html" class="tournaments-back-link">
+            ← Back to Home
+        </a>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="tournaments-footer">
+
+        <div class="footer-logo">
+            ESPORTS<span> ARENA</span>
+        </div>
+
+        <p>
+            © 2026 Esports Arena |
+            Esports Tournament Management System
+        </p>
+
+    </footer>
+
+
+    <script src="tournaments.js"></script>
+    <script src="auth.js"></script>
+
+</body>
+</html>

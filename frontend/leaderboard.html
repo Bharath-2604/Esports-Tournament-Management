@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard | Esports Arena</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="leaderboard-page">
+
+<header class="leaderboard-header">
+    <a href="index.html" class="leaderboard-logo">
+        ESPORTS <span>ARENA</span>
+    </a>
+
+    <nav class="leaderboard-nav">
+        <a href="index.html">Home</a>
+        <a href="players.html">Players</a>
+        <a href="teams.html">Teams</a>
+        <a href="tournaments.html">Tournaments</a>
+        <a href="matches.html">Matches</a>
+        <a href="leaderboard.html" class="active">Leaderboard</a>
+
+        <span id="welcomeUser">Welcome!</span>
+
+        <a href="login.html" id="loginLink">Login</a>
+        <a href="register.html" id="registerLink">Register</a>
+
+        <button id="logoutBtn" class="leaderboard-logout"
+                style="display: none;">
+            Logout
+        </button>
+    </nav>
+</header>
+
+<main class="leaderboard-main">
+
+    <!-- Hero Section -->
+    <section class="leaderboard-hero">
+
+        <div class="leaderboard-hero-content">
+            <span class="leaderboard-eyebrow">
+                THE COMPETITIVE ARENA
+            </span>
+
+            <h1>Player <span>Leaderboard</span></h1>
+
+            <p>
+                Every point matters. Explore player performance,
+                track tournament achievements, and discover the
+                top competitors in Esports Arena.
+            </p>
+        </div>
+
+        <div class="leaderboard-hero-icon">🏆</div>
+
+    </section>
+
+
+    <!-- Top Player Section -->
+    <section class="top-player-section">
+
+        <div class="leaderboard-section-heading">
+            <div>
+                <span class="leaderboard-eyebrow">HALL OF FAME</span>
+                <h2>Top Player</h2>
+                <p>The highest-scoring player in the arena.</p>
+            </div>
+        </div>
+
+        <div id="topPlayer" class="top-player-card">
+            <div class="top-player-loading">
+                Calculating player rankings...
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- Rankings Section -->
+    <section class="player-rankings-section">
+
+        <div class="leaderboard-section-heading">
+            <div>
+                <span class="leaderboard-eyebrow">LIVE PERFORMANCE</span>
+                <h2>Player Rankings</h2>
+                <p>Rankings based on total points earned.</p>
+            </div>
+
+            <button type="button" id="refreshLeaderboard"
+                    class="leaderboard-refresh-btn">
+                ↻ Refresh
+            </button>
+        </div>
+
+        <div class="leaderboard-table-card">
+
+            <div class="leaderboard-table-wrapper">
+                <table class="leaderboard-table">
+
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Player Name</th>
+                            <th>Matches Played</th>
+                            <th>Total Points</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="leaderboardTable">
+                        <tr>
+                            <td colspan="4"
+                                class="leaderboard-table-message">
+                                Loading leaderboard...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+
+        <p id="leaderboardMessage"
+           class="leaderboard-message"
+           role="status"
+           aria-live="polite"></p>
+
+    </section>
+
+</main>
+
+
+<footer class="leaderboard-footer">
+    <p>
+        © 2026 Esports Arena |
+        Esports Tournament Management System
+    </p>
+</footer>
+
+
+<script src="leaderboard.js"></script>
+<script src="auth.js"></script>
+
+</body>
+</html>
