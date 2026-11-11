@@ -1,3 +1,4 @@
+import os
 import traceback
 import oracledb
 
@@ -14,23 +15,40 @@ except ImportError:
     from db import get_connection
 
 
+# ==========================================
+# FLASK APP AND SESSION CONFIGURATION
+# ==========================================
+
 app = Flask(__name__)
 
-# ==========================================
-# SESSION CONFIGURATION
-# ==========================================
+app.secret_key = os.environ.get("SECRET_KEY")
 
-app.secret_key = "esports-local-project-secret-key"
+if not app.secret_key:
+    raise RuntimeError("SECRET_KEY environment variable is missing.")
 
-CORS(app, supports_credentials=True, resources={
-    r"/*": {
-        "origins": [
-            "http://127.0.0.1:5500",
-            "http://localhost:5500",
-            "https://esports-tournament-management.netlify.app"
-        ]
+app.config.update(
+    SESSION_COOKIE_NAME="esports_session_v1",
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SECURE=True,
+    SESSION_COOKIE_SAMESITE="None",
+    SESSION_COOKIE_PARTITIONED=True,
+    SESSION_COOKIE_PATH="/",
+    SESSION_COOKIE_DOMAIN=None
+)
+
+CORS(
+    app,
+    supports_credentials=True,
+    resources={
+        r"/*": {
+            "origins": [
+                "http://127.0.0.1:5500",
+                "http://localhost:5500",
+                "https://esports-tournament-management.netlify.app"
+            ]
+        }
     }
-})
+)
 
 
 # ==========================================
@@ -49,11 +67,19 @@ def login_required(function):
 
 
 def close_database(cursor, connection):
+    """Close cursor and connection safely."""
+
     if cursor:
-        cursor.close()
+        try:
+            cursor.close()
+        except Exception:
+            traceback.print_exc()
 
     if connection:
-        connection.close()
+        try:
+            connection.close()
+        except Exception:
+            traceback.print_exc()
 
 
 def get_next_id(cursor, table_name, column_name, minimum=0):
@@ -64,10 +90,7 @@ def get_next_id(cursor, table_name, column_name, minimum=0):
 
 
 def parse_datetime(value):
-    if not value:
-        return datetime.now()
-
-    if not isinstance(value, str):
+    if not value or not isinstance(value, str):
         raise ValueError("Invalid date.")
 
     return datetime.fromisoformat(
@@ -117,6 +140,24 @@ def check_tournament_organizer(cursor, tournament_id, player_id):
 @app.route("/", methods=["GET"])
 def home():
     return "Esports Tournament Management Backend is Running!"
+
+
+# ==========================================
+# SESSION DIAGNOSTIC
+# ==========================================
+
+@app.route("/session-check", methods=["GET"])
+def session_check():
+    return jsonify({
+        "cookie_received": "esports_session_v1" in request.cookies,
+        "session_recognized": "player_id" in session,
+        "player_name_present": "player_name" in session,
+        "message": (
+            "Session is working."
+            if "player_id" in session
+            else "Flask cannot recognize the login session."
+        )
+    }), 200
 
 
 # ==========================================
@@ -282,7 +323,10 @@ def login():
                 "error": "Invalid email or password."
             }), 401
 
+        # Create a fresh login session.
         session.clear()
+        session.permanent = True
+
         session["player_id"] = int(player_id)
         session["player_name"] = player_name
         session["player_role"] = player_role
@@ -477,7 +521,6 @@ def create_team():
         connection = get_connection()
         cursor = connection.cursor()
 
-        # Verify captain role directly from database.
         captain_role = get_player_role(cursor, captain_id)
 
         if captain_role != "CAPTAIN":
@@ -485,7 +528,6 @@ def create_team():
                 "error": "Only registered CAPTAIN accounts can create teams."
             }), 403
 
-        # Find selected game.
         cursor.execute("""
             SELECT GAME_ID
             FROM ES_GAMES
@@ -501,7 +543,6 @@ def create_team():
 
         game_id = game[0]
 
-        # Verify all selected players are MEMBER accounts.
         for player_id in member_ids:
             cursor.execute("""
                 SELECT PLAYER_ROLE
@@ -534,14 +575,12 @@ def create_team():
             game_id
         ))
 
-        # Automatically add captain to team.
         cursor.execute("""
             INSERT INTO ES_TEAM_MEMBERS
             (TEAM_ID, PLAYER_ID)
             VALUES (:1, :2)
         """, (team_id, captain_id))
 
-        # Add selected members.
         for player_id in member_ids:
             cursor.execute("""
                 INSERT INTO ES_TEAM_MEMBERS
@@ -861,7 +900,6 @@ def get_teams():
 
 # ==========================================
 # CREATE TOURNAMENT
-# LOGGED-IN PLAYER BECOMES ORGANISER
 # ==========================================
 
 @app.route("/create-tournament", methods=["POST"])
@@ -1031,7 +1069,6 @@ def get_tournaments():
 
 # ==========================================
 # REGISTER TEAM FOR TOURNAMENT
-# ONLY CAPTAIN CAN REGISTER
 # ==========================================
 
 @app.route("/register-team", methods=["POST"])
@@ -1057,7 +1094,6 @@ def register_team():
         connection = get_connection()
         cursor = connection.cursor()
 
-        # Verify role from Oracle.
         player_role = get_player_role(cursor, player_id)
 
         if player_role != "CAPTAIN":
@@ -1229,7 +1265,6 @@ def get_team_registrations():
 
 # ==========================================
 # SCHEDULE TEAM MATCH
-# ONLY TOURNAMENT ORGANISER CAN SCHEDULE
 # ==========================================
 
 @app.route("/schedule-match", methods=["POST"])
@@ -1434,7 +1469,6 @@ def get_team_matches():
 
 # ==========================================
 # RECORD TEAM MATCH RESULT
-# ONLY TOURNAMENT ORGANISER CAN RECORD
 # ==========================================
 
 @app.route("/record-team-result", methods=["POST"])
@@ -1687,7 +1721,6 @@ def tournament_standings():
 
 # ==========================================
 # ADD INDIVIDUAL MATCH RESULT
-# EXISTING ROUTE PRESERVED
 # ==========================================
 
 @app.route("/add-result", methods=["POST"])
@@ -1714,6 +1747,10 @@ def add_result():
         tournament_id = int(tournament_id)
         player_id = int(player_id)
         points = int(points)
+
+        if not isinstance(match_date, str):
+            raise ValueError("Invalid date.")
+
         match_date = datetime.fromisoformat(
             match_date.replace("Z", "+00:00")
         ).replace(tzinfo=None)
@@ -2141,7 +2178,6 @@ def get_profile():
 
 # ==========================================
 # UPDATE PLAYER PROFILE
-# ROLE CANNOT BE CHANGED HERE
 # ==========================================
 
 @app.route("/update-profile", methods=["PUT"])
